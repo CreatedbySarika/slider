@@ -3,6 +3,9 @@
         Rectangle:
             pos: 50, 10
             size: 10, self.height
+<Wall>:
+    BoxLayout:
+        orientation: 'vertical'
         
 <MainScreen>:
     name: 'main'
@@ -48,6 +51,7 @@
         Button:
             text: "Return to main menu"
             on_release: root.manager.current = 'main'
+
 
 
             

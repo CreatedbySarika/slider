@@ -8,13 +8,29 @@ from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
 from kivy.uix.behaviors.button import ButtonBehavior
 from kivy.lang.builder import Builder
+from kivy.graphics import Rectangle,Color
 
+class wall(Widget):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
+        x=20
+        n=1
 
+        with self.canvas:
+            Color(1, 0.5, 0.4, 1)
+            while n<x:
+                brick = Rectangle(pos=(n * 35, 100))
+                n=n+1
+   
 class MainScreen(Screen):
     pass
 
 class Play(Screen):
-    pass
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.add_widget(wall())
+    
 
 class GameOver(Screen):
     pass
