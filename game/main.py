@@ -9,23 +9,33 @@ from kivy.uix.textinput import TextInput
 from kivy.uix.behaviors.button import ButtonBehavior
 from kivy.lang.builder import Builder
 
+
 class MainScreen(Screen):
     pass
 
 class Play(Screen):
     pass
-class Slider(App):
-    def build(self): 
-        #since the name of the app and kv file are not same builer should be added   
-        Builder.load_file("game.kv")  
-        
-        sm = ScreenManager()
-        sm.add_widget(MainScreen())
-        sm.add_widget(Play())
-        sm.transition = SlideTransition()
 
+class GameOver(Screen):
+    pass
+
+class manager(ScreenManager):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         
-        return sm
+        
+        self.add_widget(MainScreen())
+        self.add_widget(Play())
+        self.add_widget(GameOver())
+        self.transition = SlideTransition()
+
+
+class Slider(App):
+    def build(self):
+        Builder.load_file("game.kv")  
+        return manager()
+            
+       
 
 if __name__ == '__main__':
     Slider().run()

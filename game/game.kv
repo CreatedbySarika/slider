@@ -32,6 +32,22 @@
         Label:
             text: "This is play area"
         Button:
+            text: "pause"
+            on_release: root.manager.current = 'over'
+
+<GameOver>
+    name: 'over'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 200
+        spacing: 10
+        
+        Button:
+            text:"Restart"
+            on_press: root.manager.current = 'play'
+        Button:
             text: "Return to main menu"
             on_release: root.manager.current = 'main'
+
+
             
