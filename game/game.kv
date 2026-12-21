@@ -1,17 +1,37 @@
-<SliderGame>
+<SliderGame>:
     canvas:
         Rectangle:
             pos: 50, 10
             size: 10, self.height
         
-<MainScreen>
+<MainScreen>:
+    name: 'main'
     BoxLayout:
-        Button:
-            text: "Main Menu"
-            color:1,6,8,5
-            on_press: root.manager.current="menu"
-        Label:
-            text: "Ho ho ho"
-            color:
+        orientation: 'vertical'
+        padding: 200
+        spacing: 10
+        
 
-<Passive>
+        Button:
+            text: 'Play'
+            color:1,5,6,7
+            on_release:root.manager.current = 'play'
+        Button:
+            text: 'Quit'
+            color:1,5,6,7
+            on_release:
+       
+
+<Play>:
+    name: 'play'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 200
+        spacing: 10
+        
+        Label:
+            text: "This is play area"
+        Button:
+            text: "Return to main menu"
+            on_release: root.manager.current = 'main'
+            
