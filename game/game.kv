@@ -31,12 +31,18 @@
         orientation: 'vertical'
         padding: 200
         spacing: 10
+        BoxLayout:
+            Label:
+                text: "Score"
+            Label:
+                text: "1"
+            Button:
+                text: "pause"
+                on_release: root.manager.current = 'over'
         
         Label:
             text: "This is play area"
-        Button:
-            text: "pause"
-            on_release: root.manager.current = 'over'
+        
 
 <GameOver>
     name: 'over'
