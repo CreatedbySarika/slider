@@ -1,18 +1,31 @@
 from kivy.app import App
 from kivy.uix.widget import Widget
-from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.stacklayout import StackLayout 
-from kivy.uix.checkbox import CheckBox
-from kivy.uix.label import Label
 from kivy.uix.screenmanager import Screen,ScreenManager,SlideTransition
-from kivy.uix.button import Button
-from kivy.uix.textinput import TextInput
-from kivy.uix.behaviors.button import ButtonBehavior
 from kivy.lang.builder import Builder
 from kivy.graphics import Rectangle,Color
 from kivy.properties import (NumericProperty, ReferenceListProperty, ObjectProperty, StringProperty)
+from kivy.vector import Vector
+class Paddle(Widget):
+     def bounce_ball(self,ball):
+          if self.collide_widget(ball):
+               vx,vy = ball.velocity
+               offset = (ball.center_y-self.center_y)/(self.height/2)
+               bounced = Vector(-1 * vx,vy)
+               vel = bounced*1.1
+               ball.velocity = vel.x,vel.y+offset
+     
+     
 
-class brick(Widget):
+class Ball(Widget):
+    velocity_x = NumericProperty(0)
+    velocity_y = NumericProperty(0)
+    velocity = ReferenceListProperty(velocity_x,velocity_y)
+
+    def move(self):
+         self.pos = Vector(*self.velocity)+self.pos
+
+class Brick(Widget):
     def __init__(self,color = (1,0.4,0.2,1), **kwargs):
              super().__init__(**kwargs)       
                 
@@ -23,6 +36,9 @@ class brick(Widget):
     def update_pos(self,*args):
         self.rect.pos = self.pos
         self.rect.size = self.size
+
+    
+
 class wall(StackLayout):
     def __init__(self, **kwargs):
          super().__init__(**kwargs)
@@ -31,13 +47,13 @@ class wall(StackLayout):
          self.padding = 10
          for i in range(0,55):
                  self.add_widget(
-                       brick(
+                       Brick(
                              
                              size_hint=(None, None),
                              size=(60,30)
                              )
                  )
-                 
+             
    
 class MainScreen(Screen):
     pass
@@ -48,7 +64,8 @@ class Play(Screen):
     def __init__(self, **kw):
         super().__init__(**kw)
         self.add_widget(wall())
-           
+        self.add_widget(Ball())
+        self.add_widget(Paddle())
     def counter_check(self):                            
             self.count+=1
             self.Score = str(self.count)
@@ -58,7 +75,7 @@ class Play(Screen):
 class GameOver(Screen):
     pass
 
-class manager(ScreenManager):
+class Manager(ScreenManager):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
@@ -72,7 +89,7 @@ class manager(ScreenManager):
 class Slider(App):
     def build(self):
         Builder.load_file("game.kv")  
-        return manager()
+        return Manager()
             
        
 
