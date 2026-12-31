@@ -4,8 +4,7 @@
             pos: 50, 10
             size: 10, self.height
 <Wall>:
-    BoxLayout:
-        orientation: 'vertical'
+    
         
 <MainScreen>:
     name: 'main'
@@ -23,25 +22,43 @@
             text: 'Quit'
             color:1,5,6,7
             on_release:
-       
-
-<Play>:
+<Play>
     name: 'play'
-    BoxLayout:
-        orientation: 'vertical'
-        padding: 200
-        spacing: 10
+    GridLayout:
+        row: 3
         BoxLayout:
+            orientation: 'horizontal'
+            size_hint: 0.2, None
+
+
+       
+<lay>
+    name: 'p\lay'
+    GridLayout:
+        rows: 3
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint: 0.2, None
+            
             Label:
-                text: "Score"
+                text: root.Score
+                color: 1,0.3,0.1,0.8
             Label:
                 text: "1"
             Button:
                 text: "pause"
                 on_release: root.manager.current = 'over'
-        
         Label:
             text: "This is play area"
+        Button:
+            text: "increase score"
+            on_press:root.counter_check()
+        Label:
+            size_hint: 0.2, None
+            text: "Slider zone"
+            color:
+
+
         
 
 <GameOver>
